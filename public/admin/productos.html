@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos — Admin MotoRock</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-cloud min-h-screen">
+  <div id="admin-shell"></div>
+  <main class="lg:pl-60 pt-28 lg:pt-0 min-h-screen">
+    <div class="px-5 sm:px-8 py-8 lg:py-10 max-w-5xl">
+      <header class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="eyebrow text-blue block mb-2">Catálogo</span>
+          <h1 class="display head-up font-bold text-ink text-2xl sm:text-3xl">Productos</h1>
+        </div>
+        <a href="/admin/producto-form.html" class="btn btn-primary btn-label">+ Nuevo producto</a>
+      </header>
+
+      <div class="bg-white border border-line overflow-hidden">
+        <div id="tabla" class="divide-y divide-line">
+          <p class="p-8 text-center text-slate font-light">Cargando productos…</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/admin/js/admin-common.js"></script>
+  <script src="/admin/js/productos.js"></script>
+</body>
+</html>

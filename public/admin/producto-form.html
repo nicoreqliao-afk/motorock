@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producto — Admin MotoRock</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    .inp { width:100%; background:#f7f8f9; border:1px solid #e6e7e9; padding:0 1rem; height:3rem; outline:none; color:#1a1a1a; }
+    .inp:focus { border-color:#0066b1; }
+    textarea.inp { height:auto; padding:.75rem 1rem; resize:vertical; }
+  </style>
+</head>
+<body class="bg-cloud min-h-screen">
+  <div id="admin-shell"></div>
+  <main class="lg:pl-60 pt-28 lg:pt-0 min-h-screen">
+    <div class="px-5 sm:px-8 py-8 lg:py-10 max-w-3xl">
+      <a href="/admin/productos.html" class="btn-label text-mute hover:text-ink inline-flex items-center gap-1.5 mb-6">← Volver a productos</a>
+      <header class="mb-8">
+        <span class="eyebrow text-blue block mb-2">Catálogo</span>
+        <h1 id="formTitulo" class="display head-up font-bold text-ink text-2xl sm:text-3xl">Nuevo producto</h1>
+      </header>
+
+      <form id="prodForm" class="bg-white border border-line p-6 sm:p-8 space-y-6">
+        <div>
+          <label class="eyebrow text-slate block mb-2" for="nombre">Nombre</label>
+          <input id="nombre" class="inp" required maxlength="140" />
+        </div>
+        <div>
+          <label class="eyebrow text-slate block mb-2" for="descripcion">Descripción</label>
+          <textarea id="descripcion" class="inp" rows="4" maxlength="2000"></textarea>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="eyebrow text-slate block mb-2" for="precio">Precio (CLP)</label>
+            <input id="precio" class="inp tnum" type="number" min="0" required />
+          </div>
+          <div>
+            <label class="eyebrow text-slate block mb-2" for="precio_original">Precio original <span class="text-mute normal-case tracking-normal font-light">(opcional)</span></label>
+            <input id="precio_original" class="inp tnum" type="number" min="0" />
+          </div>
+          <div>
+            <label class="eyebrow text-slate block mb-2" for="categoria">Categoría</label>
+            <select id="categoria" class="inp"><option value="">—</option></select>
+          </div>
+          <div>
+            <label class="eyebrow text-slate block mb-2" for="stock">Stock</label>
+            <input id="stock" class="inp tnum" type="number" min="0" value="0" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input id="destacado" type="checkbox" class="w-5 h-5 accent-blue" />
+          <span class="text-carbon font-light">Marcar como producto destacado (aparece en la home)</span>
+        </label>
+
+        <div>
+          <label class="eyebrow text-slate block mb-2">Imagen</label>
+          <div class="flex items-center gap-4">
+            <div class="w-24 h-24 bg-mist border border-line overflow-hidden shrink-0">
+              <img id="imgPreview" src="/assets/img/logo.png" alt="" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <input id="imgFile" type="file" accept="image/jpeg,image/png,image/webp" class="block text-sm text-slate file:mr-3 file:btn-label file:px-4 file:py-2.5 file:border file:border-ink file:bg-white file:text-ink file:cursor-pointer" />
+              <p id="imgMsg" class="text-xs text-mute mt-2">JPG, PNG o WEBP · máx 5MB</p>
+              <input id="imagen_url" type="hidden" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="eyebrow text-slate">Variantes</label>
+            <div class="flex gap-2">
+              <button type="button" id="addColor" class="btn-label text-blue hover:text-blue-bright">+ Color</button>
+              <button type="button" id="addTalla" class="btn-label text-blue hover:text-blue-bright">+ Talla</button>
+            </div>
+          </div>
+          <div id="variantes" class="space-y-2.5"></div>
+          <p id="variantesVacio" class="text-sm text-mute font-light">Sin variantes. Agrega colores o tallas si el producto las tiene.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2 border-t border-line">
+          <button type="submit" id="guardarBtn" class="btn btn-primary btn-label">Guardar producto</button>
+          <a href="/admin/productos.html" class="btn btn-outline btn-label">Cancelar</a>
+          <p id="formMsg" class="text-sm font-light" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="/admin/js/admin-common.js"></script>
+  <script src="/admin/js/producto-form.js"></script>
+</body>
+</html>

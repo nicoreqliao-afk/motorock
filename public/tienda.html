@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Tienda — MotoRock Talca</title>
+  <meta name="description" content="Catálogo MotoRock: cascos, vestimenta, repuestos y aceites de las mejores marcas. Consulta stock por WhatsApp." />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <main id="top">
+    <section class="bg-white pt-28 sm:pt-36">
+      <div class="max-w-shell mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <span class="eyebrow text-blue block mb-4">La tienda</span>
+          <h1 class="display head-up font-bold text-ink leading-[1.04] text-[clamp(2.2rem,5vw,3.4rem)]">Catálogo</h1>
+          <p class="mt-4 text-lg text-slate font-light">Equípate con marcas que conoces, al precio que corresponde. Consulta stock y reserva por WhatsApp.</p>
+        </div>
+
+        <!-- filtros -->
+        <div id="filtros" class="mt-10 flex flex-wrap gap-2.5"></div>
+      </div>
+    </section>
+
+    <section class="bg-white">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 pt-10 pb-24">
+        <div id="grid" class="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-6"></div>
+        <div id="vacio" class="hidden text-center py-20">
+          <p class="display head-up text-ink text-xl font-semibold">Sin resultados</p>
+          <p class="mt-3 text-slate font-light">No encontramos productos en esta categoría.</p>
+          <a href="/tienda.html" class="arrow-link mt-5 inline-flex">Ver todo el catálogo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div id="cargando" class="text-center py-20 text-slate font-light">Cargando productos…</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/components.js"></script>
+  <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/tienda.js"></script>
+</body>
+</html>

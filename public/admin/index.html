@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — MotoRock</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-footer min-h-screen flex items-center justify-center px-5">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <img src="/assets/img/logo.png" alt="MotoRock" class="h-16 w-auto mx-auto mb-5 bg-white rounded p-1.5" />
+      <h1 class="display head-up font-bold text-white text-2xl">Panel de administración</h1>
+      <p class="mt-2 text-white/50 font-light text-sm">Ingresa para gestionar tu tienda</p>
+    </div>
+    <form id="loginForm" class="bg-footer-2 border border-white/10 p-7">
+      <label class="eyebrow text-white/60 block mb-2" for="password">Contraseña</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password"
+             class="w-full bg-white/5 border border-white/15 text-white px-4 h-12 outline-none focus:border-blue rounded-none mb-4" />
+      <button type="submit" id="loginBtn" class="btn btn-primary btn-label w-full">Ingresar</button>
+      <p id="loginMsg" class="text-sm font-light text-red-400 mt-4 min-h-[1.25rem]" role="status" aria-live="polite"></p>
+    </form>
+    <a href="/" class="block text-center text-white/40 hover:text-white/70 text-sm font-light mt-6 transition-colors">← Volver al sitio</a>
+  </div>
+  <script src="/admin/js/auth.js"></script>
+</body>
+</html>

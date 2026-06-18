@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Contacto — MotoRock Talca</title>
+  <meta name="description" content="Contáctanos: WhatsApp, dirección y horario de MotoRock Talca. Escríbenos y te respondemos rápido." />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <main id="top">
+    <section class="bg-white pt-28 sm:pt-36 pb-24">
+      <div class="max-w-shell mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14">
+          <span class="eyebrow text-blue block mb-4">Hablemos</span>
+          <h1 class="display head-up font-bold text-ink leading-[1.04] text-[clamp(2.2rem,5vw,3.4rem)]">Contáctanos</h1>
+          <p class="mt-4 text-lg text-slate font-light">Cuéntanos qué buscas o qué le pasa a tu moto. Te respondemos rápido, sin compromiso.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <!-- formulario -->
+          <div class="lg:col-span-7">
+            <form id="contactoForm" novalidate class="grid sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-1">
+                <label class="eyebrow text-slate block mb-2" for="f-nombre">Nombre</label>
+                <input id="f-nombre" name="nombre" type="text" required maxlength="100" class="w-full bg-cloud border border-line focus:border-blue px-4 h-12 outline-none text-ink rounded-none" />
+              </div>
+              <div class="sm:col-span-1">
+                <label class="eyebrow text-slate block mb-2" for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" required class="w-full bg-cloud border border-line focus:border-blue px-4 h-12 outline-none text-ink rounded-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="eyebrow text-slate block mb-2" for="f-telefono">Teléfono <span class="text-mute normal-case tracking-normal font-light">(opcional)</span></label>
+                <input id="f-telefono" name="telefono" type="tel" maxlength="30" class="w-full bg-cloud border border-line focus:border-blue px-4 h-12 outline-none text-ink rounded-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="eyebrow text-slate block mb-2" for="f-mensaje">Mensaje</label>
+                <textarea id="f-mensaje" name="mensaje" required maxlength="1000" rows="5" class="w-full bg-cloud border border-line focus:border-blue px-4 py-3 outline-none text-ink rounded-none resize-y"></textarea>
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <button type="submit" id="f-submit" class="btn btn-primary btn-label">Enviar mensaje</button>
+                <p id="f-msg" class="text-sm font-light" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- info -->
+          <div class="lg:col-span-5 lg:border-l lg:border-line lg:pl-12">
+            <div class="space-y-9">
+              <div>
+                <span class="eyebrow text-mute">WhatsApp</span>
+                <a href="https://wa.me/56976967438" target="_blank" rel="noopener" class="mt-2.5 block display font-bold text-ink text-2xl sm:text-3xl tnum hover:text-blue">+56 9 7696 7438</a>
+                <p class="mt-2 text-slate font-light">La vía más rápida. Te respondemos al tiro.</p>
+              </div>
+              <div>
+                <span class="eyebrow text-mute">Dirección</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Avenida+2+Sur+771+Talca" target="_blank" rel="noopener" class="mt-2.5 block display font-bold text-ink text-2xl sm:text-3xl leading-tight hover:text-blue">Avenida 2 Sur 771</a>
+                <p class="mt-2 text-slate font-light">Locales 771 y 777 · Talca, Maule</p>
+              </div>
+              <div>
+                <span class="eyebrow text-mute">Horario</span>
+                <dl class="mt-3 space-y-2.5 font-light max-w-xs">
+                  <div class="flex justify-between gap-4 border-b border-line pb-2.5"><dt class="text-slate">Lun – Vie</dt><dd class="text-ink tnum">09:00 – 18:30</dd></div>
+                  <div class="flex justify-between gap-4 border-b border-line pb-2.5"><dt class="text-slate">Sábado</dt><dd class="text-ink tnum">09:00 – 13:00</dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-slate">Domingo</dt><dd class="text-mute">Cerrado</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/components.js"></script>
+  <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/contacto.js"></script>
+</body>
+</html>

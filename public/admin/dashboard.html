@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen — Admin MotoRock</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-cloud min-h-screen">
+  <div id="admin-shell"></div>
+  <main class="lg:pl-60 pt-28 lg:pt-0 min-h-screen">
+    <div class="px-5 sm:px-8 py-8 lg:py-10 max-w-5xl">
+      <header class="mb-8">
+        <span class="eyebrow text-blue block mb-2">Panel</span>
+        <h1 class="display head-up font-bold text-ink text-2xl sm:text-3xl">Resumen</h1>
+      </header>
+      <div id="stats" class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
+        <div class="bg-white border border-line p-6 animate-pulse h-28"></div>
+        <div class="bg-white border border-line p-6 animate-pulse h-28"></div>
+        <div class="bg-white border border-line p-6 animate-pulse h-28"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <section class="bg-white border border-line p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="display head-up font-semibold text-ink text-lg">Mensajes recientes</h2>
+            <a href="/admin/mensajes.html" class="arrow-link text-xs">Ver todos <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div id="msgsRecientes" class="space-y-3 text-sm text-slate font-light">Cargando…</div>
+        </section>
+        <section class="bg-white border border-line p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="display head-up font-semibold text-ink text-lg">Acciones rápidas</h2>
+          </div>
+          <div class="space-y-3">
+            <a href="/admin/producto-form.html" class="btn btn-primary btn-label w-full">+ Nuevo producto</a>
+            <a href="/admin/productos.html" class="btn btn-outline btn-label w-full">Gestionar productos</a>
+            <a href="/admin/mensajes.html" class="btn btn-outline btn-label w-full">Ver mensajes</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="/admin/js/admin-common.js"></script>
+  <script src="/admin/js/dashboard.js"></script>
+</body>
+</html>

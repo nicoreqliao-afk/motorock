@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>MotoRock — Tu tienda motera en Talca</title>
+  <meta name="description" content="Tu tienda motera en Talca: vestimenta, repuestos, aceites y motos de las mejores marcas. Más el taller que cuida tu moto con honestidad." />
+  <link rel="icon" href="/assets/img/logo.png" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <main id="top">
+
+    <!-- ───── HERO ───── -->
+    <section class="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink" aria-label="Inicio">
+      <div class="absolute inset-0 z-0">
+        <div class="hero-slide is-active">
+          <img src="https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Moto custom al atardecer en la carretera" class="hero-img" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/1413412/pexels-photo-1413412.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Café racer con el faro encendido" loading="lazy" class="hero-img" decoding="async" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/30794231/pexels-photo-30794231.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Motociclista equipado en una deportiva azul" loading="lazy" class="hero-img" decoding="async" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/2519374/pexels-photo-2519374.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Conduciendo una moto por la carretera" loading="lazy" class="hero-img" decoding="async" />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/30 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent"></div>
+      </div>
+
+      <div class="relative z-20 h-full max-w-shell mx-auto px-5 sm:px-8 flex flex-col justify-end pb-20 sm:pb-24">
+        <div class="max-w-2xl">
+          <div class="anim d1 flex items-center gap-3.5 mb-6">
+            <span class="block w-10 h-[3px] bg-blue" aria-hidden="true"></span>
+            <span class="eyebrow text-white/90">Tu tienda motera · Talca, Maule</span>
+          </div>
+          <h1 class="anim d2 display head-up font-extrabold text-white leading-[0.96] text-[clamp(2.6rem,7vw,5.5rem)]">
+            Equípate.<br>Rueda. <span class="text-blue-bright">Confía.</span>
+          </h1>
+          <p class="anim d3 mt-7 text-lg sm:text-xl font-light text-white/85 max-w-[50ch] leading-relaxed">
+            Vestimenta, repuestos y motos de las mejores marcas. Más el taller que cuida tu moto con la misma honestidad.
+          </p>
+          <div class="anim d4 mt-9 flex flex-col sm:flex-row gap-3.5">
+            <a href="/tienda.html" class="btn btn-primary btn-label">Ver la tienda</a>
+            <a href="/taller.html" class="btn btn-light btn-label">Conoce el taller</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-8 bottom-8 z-30 flex items-center gap-2.5">
+        <button type="button" class="hero-dot is-active" aria-label="Foto 1"></button>
+        <button type="button" class="hero-dot" aria-label="Foto 2"></button>
+        <button type="button" class="hero-dot" aria-label="Foto 3"></button>
+        <button type="button" class="hero-dot" aria-label="Foto 4"></button>
+      </div>
+    </section>
+
+    <!-- ───── CATEGORÍAS ───── -->
+    <section class="bg-white">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <span class="reveal eyebrow text-blue block mb-4">Todo en un solo lugar</span>
+          <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.05] text-[clamp(1.9rem,4.4vw,3rem)]">Lo que tu moto necesita</h2>
+          <p class="reveal d2 mt-5 text-lg text-slate font-light">Cuatro líneas, un mismo estándar de confianza. Equípate, repón, rueda y mantén — sin vueltas.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          <a href="/tienda.html?cat=vestimenta" class="feature reveal text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 18a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v0a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/><path d="M12 7v8"/></svg></div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Vestimenta</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Cascos, chaquetas, guantes y pantalones de marcas que protegen de verdad.</p>
+            <span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="/tienda.html?cat=lubricantes" class="feature reveal d1 text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-3-3-6.5-7-11-4 4.5-7 8-7 11a7 7 0 0 0 7 7Z"/></svg></div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Repuestos &amp; Aceites</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Aceites, lubricantes, filtros y repuestos. Repsol, Motul, Liqui-Moly.</p>
+            <span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="/taller.html" class="feature reveal d2 text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Taller mecánico</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Mecánica, afinación, frenos y suspensión. Diagnóstico claro, presupuesto antes.</p>
+            <span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="/tienda.html" class="feature reveal d3 text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M8.5 16.5h6l3.2-5.5M5.5 16.5l3-5.5h5.5"/><path d="M14 11l-1.5-3H10"/><path d="M16 8h3l1 2"/></svg></div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Motos</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Calle, trail, deportivas y de trabajo. Nuevas y usadas disponibles.</p>
+            <span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── SHOWCASE (producto destacado, dinámico) ───── -->
+    <section class="bg-mist">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <span class="reveal eyebrow text-blue block mb-5">Producto destacado</span>
+            <h2 id="sc-nombre" class="reveal d1 display head-up font-bold text-ink leading-[1.04] text-[clamp(1.9rem,4vw,2.8rem)]">Casco LS2 FF811 Vector II</h2>
+            <p id="sc-desc" class="reveal d1 mt-5 text-lg text-slate font-light leading-relaxed max-w-md">Fibra HPFC, doble visera con antiempañante y certificación ECE. Liviano, silencioso y con la ventilación que el calor del Maule pide.</p>
+            <div class="reveal d2 mt-8 flex items-end gap-3">
+              <span id="sc-precio" class="display font-extrabold text-ink tnum text-[clamp(2.4rem,5vw,3.4rem)] leading-none">$199.990</span>
+              <span id="sc-precio-orig" class="text-mute font-light line-through tnum mb-1.5">$249.990</span>
+            </div>
+            <div class="reveal d3 mt-9 flex flex-col sm:flex-row gap-3.5">
+              <a id="sc-link" href="/producto.html?id=1" class="btn btn-primary btn-label">Ver producto</a>
+              <a href="/tienda.html" class="btn btn-outline btn-label">Ver más productos</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 order-1 lg:order-2">
+            <div class="reveal relative bg-white aspect-[4/3] overflow-hidden flex items-center justify-center">
+              <img id="sc-img" src="https://images.pexels.com/photos/163210/motorcycles-race-helmets-pilots-163210.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Producto destacado" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <span id="sc-badge" class="absolute top-5 left-5 bg-blue text-white btn-label px-3 py-1.5">Oferta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── PROMOS ───── -->
+    <section class="bg-white">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="grid md:grid-cols-2 gap-6">
+          <a href="/tienda.html?cat=cascos" class="promo reveal group relative block aspect-[5/4] sm:aspect-[16/11] overflow-hidden bg-ink">
+            <img src="https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rider equipado al atardecer" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="promo-ov absolute inset-0" style="background:linear-gradient(to top, rgba(10,12,16,.82) 0%, rgba(10,12,16,.25) 55%, rgba(10,12,16,.05) 100%)"></div>
+            <div class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-end">
+              <span class="eyebrow text-blue-bright mb-3">Equipamiento</span>
+              <h3 class="display head-up font-bold text-white text-2xl sm:text-3xl leading-tight max-w-[14ch]">Equípate con seguridad</h3>
+              <p class="mt-3 text-white/80 font-light max-w-sm">Cascos, chaquetas y guantes de Shark, Bell, HJC y LS2. Protección que se siente.</p>
+              <span class="btn btn-light btn-label mt-6 self-start pointer-events-none">Ver equipamiento</span>
+            </div>
+          </a>
+          <a href="/taller.html" class="promo reveal d1 group relative block aspect-[5/4] sm:aspect-[16/11] overflow-hidden bg-ink">
+            <img src="https://images.pexels.com/photos/5252118/pexels-photo-5252118.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Taller de motos en mantención" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="promo-ov absolute inset-0" style="background:linear-gradient(to top, rgba(10,12,16,.82) 0%, rgba(10,12,16,.25) 55%, rgba(10,12,16,.05) 100%)"></div>
+            <div class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-end">
+              <span class="eyebrow text-blue-bright mb-3">Taller</span>
+              <h3 class="display head-up font-bold text-white text-2xl sm:text-3xl leading-tight max-w-[14ch]">Tu moto a punto</h3>
+              <p class="mt-3 text-white/80 font-light max-w-sm">Diagnóstico claro y presupuesto aprobado antes de tocar nada. Agenda tu revisión.</p>
+              <span class="btn btn-light btn-label mt-6 self-start pointer-events-none">Ir al taller</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── CIFRAS ───── -->
+    <section class="bg-cloud border-y border-line">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8 text-center">
+          <div class="reveal"><div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">+10</div><p class="mt-3 eyebrow text-slate">Años fierreros</p></div>
+          <div class="reveal d1"><div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">3.500+</div><p class="mt-3 eyebrow text-slate">Motos atendidas</p></div>
+          <div class="reveal d2"><div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">14</div><p class="mt-3 eyebrow text-slate">Marcas top</p></div>
+          <div class="reveal d3"><div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">100%</div><p class="mt-3 eyebrow text-slate">Presupuesto antes</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── SERVICIOS (tiles) ───── -->
+    <section class="bg-white">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
+          <div>
+            <span class="reveal eyebrow text-blue block mb-4">El taller</span>
+            <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.04] text-[clamp(1.9rem,4.4vw,3rem)] max-w-[18ch]">El taller que tu moto merece</h2>
+          </div>
+          <p class="reveal d1 text-slate font-light text-lg max-w-sm sm:text-right">Trabajo prolijo y honesto. Lo que tu moto necesita, explicado y presupuestado antes.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="/taller.html" class="tile reveal group">
+            <div class="tile-img aspect-[4/3] bg-mist"><img src="https://images.pexels.com/photos/3822836/pexels-photo-3822836.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mecánico trabajando en el motor de una moto" loading="lazy" decoding="async" class="w-full h-full object-cover" /></div>
+            <div class="pt-6"><h3 class="display head-up font-semibold text-ink text-xl">Mecánica General</h3><p class="mt-3 text-slate font-light leading-relaxed">Mantención, motor, transmisión y puesta a punto. Para que tu moto no te deje botado.</p><span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a href="/taller.html" class="tile reveal d1 group">
+            <div class="tile-img aspect-[4/3] bg-mist"><img src="https://images.pexels.com/photos/3855226/pexels-photo-3855226.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mecánico afinando una moto" loading="lazy" decoding="async" class="w-full h-full object-cover" /></div>
+            <div class="pt-6"><h3 class="display head-up font-semibold text-ink text-xl">Afinación</h3><p class="mt-3 text-slate font-light leading-relaxed">Carburación, inyección, bujías y sincronización. Más respuesta y menos consumo.</p><span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a href="/taller.html" class="tile reveal d2 group sm:col-span-2 lg:col-span-1">
+            <div class="tile-img aspect-[4/3] bg-mist"><img src="https://images.pexels.com/photos/3806255/pexels-photo-3806255.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Llave de torque en la rueda de una moto" loading="lazy" decoding="async" class="w-full h-full object-cover" /></div>
+            <div class="pt-6"><h3 class="display head-up font-semibold text-ink text-xl">Frenos y Suspensión</h3><p class="mt-3 text-slate font-light leading-relaxed">Pastillas, discos, líquido, horquillas y amortiguadores. Frenada segura, andar firme.</p><span class="arrow-link mt-5">Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── MARCAS ───── -->
+    <section class="bg-mist">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-24">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="reveal eyebrow text-blue block mb-4">Marcas</span>
+          <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.05] text-[clamp(1.7rem,3.8vw,2.6rem)]">Productos que conoces, respaldo que importa</h2>
+          <p class="reveal d2 mt-4 text-slate font-light text-lg">Distribuimos marcas con reputación ganada sobre el asfalto.</p>
+        </div>
+        <div class="reveal d2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-line border border-line">
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Shark</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Bell</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">HJC</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">LS2</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Shaft</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Komine</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">KMZ</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Fasthouse</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Repsol</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Motul</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Liqui-Moly</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Motocentric</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── CONTACTO (cierre) ───── -->
+    <section class="bg-white">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="reveal flex items-center justify-center gap-3.5 mb-6">
+            <span class="block w-10 h-[3px] bg-blue" aria-hidden="true"></span>
+            <span class="eyebrow text-blue">Hablemos</span>
+            <span class="block w-10 h-[3px] bg-blue" aria-hidden="true"></span>
+          </div>
+          <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.02] text-[clamp(2.1rem,5vw,3.6rem)] max-w-[18ch] mx-auto">Deja tu moto en manos que saben</h2>
+          <p class="reveal d1 mt-5 text-lg text-slate font-light max-w-xl mx-auto">Cuéntanos qué buscas o qué le pasa a tu moto y te decimos cómo lo resolvemos. Sin compromiso.</p>
+          <div class="reveal d2 mt-9 flex flex-col sm:flex-row gap-3.5 justify-center">
+            <a href="/contacto.html" class="btn btn-primary btn-label">Ir a contacto</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Avenida+2+Sur+771+Talca" target="_blank" rel="noopener" class="btn btn-outline btn-label">Cómo llegar</a>
+          </div>
+        </div>
+        <div class="reveal d2 mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-12 gap-y-10 gap-x-8 border-t border-line pt-12 sm:pt-14">
+          <div class="md:col-span-5">
+            <span class="eyebrow text-mute">WhatsApp</span>
+            <a href="https://wa.me/56976967438" target="_blank" rel="noopener" class="mt-3 block display font-bold text-ink tracking-tight text-3xl sm:text-4xl tnum hover:text-blue">+56 9 7696 7438</a>
+            <p class="mt-2.5 text-slate font-light">Respondemos rápido. Cuéntanos qué le pasa a tu moto.</p>
+          </div>
+          <div class="md:col-span-4">
+            <span class="eyebrow text-mute">Dirección</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Avenida+2+Sur+771+Talca" target="_blank" rel="noopener" class="mt-3 block display font-bold text-ink tracking-tight text-3xl sm:text-4xl leading-tight hover:text-blue">Avenida 2 Sur 771</a>
+            <p class="mt-2.5 text-slate font-light">Talca, Región del Maule</p>
+          </div>
+          <div class="md:col-span-3">
+            <span class="eyebrow text-mute">Horario</span>
+            <dl class="mt-3 space-y-2.5 font-light">
+              <div class="flex justify-between gap-4 border-b border-line pb-2.5"><dt class="text-slate">Lun – Vie</dt><dd class="text-ink tnum">09:00 – 18:30</dd></div>
+              <div class="flex justify-between gap-4 border-b border-line pb-2.5"><dt class="text-slate">Sábado</dt><dd class="text-ink tnum">09:00 – 13:00</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-slate">Domingo</dt><dd class="text-mute">Cerrado</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/assets/js/components.js"></script>
+  <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>

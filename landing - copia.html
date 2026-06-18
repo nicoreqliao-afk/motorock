@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>MotoRock — Tu tienda motera en Talca</title>
+  <meta name="description" content="Tu tienda motera en Talca: vestimenta, repuestos, aceites y motos de las mejores marcas. Más el taller que cuida tu moto con honestidad. Escríbenos por WhatsApp." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            white:   '#ffffff',
+            mist:    '#f2f2f2',
+            cloud:   '#f7f8f9',
+            line:    '#e6e7e9',
+            ink:     '#1a1a1a',
+            carbon:  '#333333',
+            slate:   '#666666',
+            mute:    '#999999',
+            blue:    '#0066b1',
+            'blue-bright': '#1c69d4',
+            'blue-deep':   '#004f8a',
+            footer:  '#1f1f1f',
+            'footer-2': '#262729',
+          },
+          fontFamily: {
+            display: ['"Sora"', 'system-ui', 'sans-serif'],
+            sans:    ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { shell: '1200px' },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background: #ffffff; color: #333333;
+      font-family: 'DM Sans', system-ui, sans-serif; font-weight: 400;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    ::selection { background: #0066b1; color: #fff; }
+    ::-webkit-scrollbar { width: 11px; }
+    ::-webkit-scrollbar-track { background: #f2f2f2; }
+    ::-webkit-scrollbar-thumb { background: #cfd2d6; }
+    ::-webkit-scrollbar-thumb:hover { background: #0066b1; }
+    :focus-visible { outline: 2px solid #1c69d4; outline-offset: 3px; }
+
+    .display { font-family: 'Sora', sans-serif; letter-spacing: -0.01em; }
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif; font-weight: 700;
+      font-size: 0.75rem; line-height: 1; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .btn-label { font-family:'DM Sans',sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .head-up { text-transform: uppercase; letter-spacing: 0.04em; }
+
+    a, button { transition: color .2s ease, background-color .2s ease, border-color .2s ease, opacity .2s ease, transform .2s ease; }
+
+    /* ── Botones ─────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      height: 3.25rem; padding: 0 2rem; border-radius: 2px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-primary { background:#0066b1; color:#fff; }
+    .btn-primary:hover { background:#1c69d4; }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-outline { background:transparent; color:#1a1a1a; border:1.5px solid #1a1a1a; }
+    .btn-outline:hover { background:#1a1a1a; color:#fff; }
+    .btn-outline:active { transform: translateY(1px); }
+
+    /* ghost claro: sobre imágenes oscuras (hero / promos) */
+    .btn-light { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); }
+    .btn-light:hover { background:#fff; color:#1a1a1a; border-color:#fff; }
+
+    /* link con flecha */
+    .arrow-link {
+      display:inline-flex; align-items:center; gap:.55rem;
+      font-family:'DM Sans',sans-serif; font-weight:700; font-size:.8125rem; letter-spacing:.12em; text-transform:uppercase;
+      color:#0066b1;
+    }
+    .arrow-link svg { transition: transform .3s cubic-bezier(.16,1,.3,1); }
+    .arrow-link:hover { color:#1c69d4; }
+    .arrow-link:hover svg { transform: translateX(5px); }
+
+    /* nav underline */
+    .navlink { position: relative; }
+    .navlink::after {
+      content:''; position:absolute; left:0; right:0; bottom:-7px; height:2px;
+      background:#0066b1; transform: scaleX(0); transform-origin:left;
+      transition: transform .26s cubic-bezier(.16,1,.3,1);
+    }
+    .navlink:hover::after, .navlink:focus-visible::after, .navlink.active::after { transform: scaleX(1); }
+
+    /* ── círculo de ícono (features) ── */
+    .icon-circle {
+      width: 4rem; height: 4rem; border-radius: 9999px; background:#0066b1; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      transition: background .3s ease, transform .3s cubic-bezier(.16,1,.3,1);
+    }
+    .feature:hover .icon-circle { background:#1c69d4; transform: translateY(-4px); }
+
+    /* ── tile card (servicios) ── */
+    .tile-img { overflow: hidden; }
+    .tile-img img { transition: transform .8s cubic-bezier(.16,1,.3,1); }
+    .tile:hover .tile-img img { transform: scale(1.05); }
+
+    /* ── promo card ── */
+    .promo img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+    .promo:hover img { transform: scale(1.05); }
+    .promo .promo-ov { transition: background .5s ease; }
+    .promo:hover .promo-ov { background: linear-gradient(to top, rgba(10,12,16,.86) 0%, rgba(10,12,16,.30) 55%, rgba(10,12,16,.10) 100%); }
+
+    /* ── showcase: swatches de variante ── */
+    .swatch {
+      width: 1.6rem; height: 1.6rem; border-radius:9999px; cursor:pointer; position:relative;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.12);
+      transition: transform .2s ease;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.is-active::after {
+      content:''; position:absolute; inset:-5px; border-radius:9999px; border:2px solid #0066b1;
+    }
+
+    /* ── Hero carrusel ── */
+    .hero-slide { position:absolute; inset:0; opacity:0; transition: opacity 1.1s ease; }
+    .hero-slide.is-active { opacity:1; }
+    .hero-img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+      transform: scale(1.04);
+    }
+    .hero-slide.is-active .hero-img { animation: kenburns 7s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.04);} to { transform: scale(1.12);} }
+
+    .hero-dot {
+      width:9px; height:9px; border-radius:9999px; padding:0; border:0; cursor:pointer;
+      background:rgba(255,255,255,.4); transition: background .3s, transform .3s, width .3s;
+    }
+    .hero-dot:hover { background:rgba(255,255,255,.75); }
+    .hero-dot.is-active { background:#fff; width:26px; }
+
+    /* ── animaciones ── */
+    @keyframes rise { from { opacity:0; transform: translateY(26px);} to { opacity:1; transform:none; } }
+    @keyframes growx { from { transform: scaleX(0);} to { transform: scaleX(1);} }
+    .anim { opacity:0; animation: rise .9s cubic-bezier(.16,1,.3,1) forwards; }
+    .d1{animation-delay:.06s}.d2{animation-delay:.2s}.d3{animation-delay:.34s}.d4{animation-delay:.48s}.d5{animation-delay:.62s}
+
+    .reveal { opacity:0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity:1; transform:none; }
+    .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+    /* ── FAB WhatsApp ── */
+    .wa-fab {
+      position:fixed; right:20px; bottom:20px; z-index:60;
+      width:58px; height:58px; border-radius:9999px;
+      display:flex; align-items:center; justify-content:center;
+      background:#0066b1; color:#fff;
+      box-shadow:0 10px 30px rgba(0,0,0,.22);
+      opacity:0; transform:translateY(14px) scale(.85); pointer-events:none;
+      transition: opacity .4s ease, transform .4s cubic-bezier(.16,1,.3,1), background .2s ease;
+    }
+    .wa-fab.is-visible { opacity:1; transform:none; pointer-events:auto; }
+    .wa-fab:hover { background:#1c69d4; }
+
+    /* search expandible */
+    .search-row { max-height:0; overflow:hidden; transition: max-height .35s cubic-bezier(.16,1,.3,1); }
+    .search-row.open { max-height:84px; }
+
+    /* mobile menu */
+    .mobile-menu { transform: translateX(100%); transition: transform .4s cubic-bezier(.16,1,.3,1); }
+    .mobile-menu.open { transform: translateX(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .001ms !important; }
+      .anim, .reveal { opacity:1 !important; transform:none !important; }
+      .hero-slide { opacity:0 !important; }
+      .hero-slide.is-active { opacity:1 !important; }
+      .hero-img { transform:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ───────────────── HEADER ───────────────── -->
+  <header id="hdr" class="fixed top-0 inset-x-0 z-50 bg-white border-b border-line transition-shadow">
+    <div class="max-w-shell mx-auto px-5 sm:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-6">
+
+      <!-- logo -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="MotoRock, inicio">
+        <span class="block w-[6px] h-7 bg-blue" aria-hidden="true"></span>
+        <span class="display font-extrabold text-lg sm:text-xl tracking-tight text-ink">MOTOROCK</span>
+      </a>
+
+      <!-- menú centro -->
+      <nav class="hidden lg:flex items-center gap-9 absolute left-1/2 -translate-x-1/2">
+        <a href="#categorias" class="navlink btn-label text-carbon hover:text-ink">Tienda</a>
+        <a href="#showcase"   class="navlink btn-label text-carbon hover:text-ink">Destacados</a>
+        <a href="#servicios"  class="navlink btn-label text-carbon hover:text-ink">Taller</a>
+        <a href="#marcas"     class="navlink btn-label text-carbon hover:text-ink">Marcas</a>
+        <a href="#contacto"   class="navlink btn-label text-carbon hover:text-ink">Contacto</a>
+      </nav>
+
+      <!-- utilidades derecha -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button id="searchBtn" class="w-10 h-10 flex items-center justify-center text-carbon hover:text-blue" aria-label="Buscar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a href="https://wa.me/56976967438?text=Hola%20MotoRock%2C%20quiero%20consultar."
+           target="_blank" rel="noopener"
+           class="btn btn-primary btn-label hidden sm:inline-flex h-10 px-5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.515 5.26l-.999 3.648 3.973-1.607zm5.586-5.184c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          WhatsApp
+        </a>
+        <button id="menuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center text-ink" aria-label="Menú" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- search expandible -->
+    <div id="searchRow" class="search-row border-t border-line bg-cloud">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-4 flex items-center gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" placeholder="Busca cascos, aceites, repuestos…" class="flex-1 bg-transparent text-ink placeholder:text-mute outline-none text-base" />
+      </div>
+    </div>
+  </header>
+
+  <!-- menú móvil -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[55] bg-white lg:hidden flex flex-col">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-line">
+      <span class="display font-extrabold text-lg text-ink">MENÚ</span>
+      <button id="menuClose" class="w-10 h-10 flex items-center justify-center text-ink" aria-label="Cerrar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col px-5 py-4">
+      <a href="#categorias" class="mob-link display head-up font-semibold text-2xl text-ink py-4 border-b border-line">Tienda</a>
+      <a href="#showcase"   class="mob-link display head-up font-semibold text-2xl text-ink py-4 border-b border-line">Destacados</a>
+      <a href="#servicios"  class="mob-link display head-up font-semibold text-2xl text-ink py-4 border-b border-line">Taller</a>
+      <a href="#marcas"     class="mob-link display head-up font-semibold text-2xl text-ink py-4 border-b border-line">Marcas</a>
+      <a href="#contacto"   class="mob-link display head-up font-semibold text-2xl text-ink py-4 border-b border-line">Contacto</a>
+    </nav>
+    <a href="https://wa.me/56976967438?text=Hola%20MotoRock%2C%20quiero%20consultar."
+       target="_blank" rel="noopener" class="btn btn-primary btn-label mx-5 mt-2">Escríbenos por WhatsApp</a>
+  </div>
+
+  <main id="top">
+    <!-- ───────────────── HERO ───────────────── -->
+    <section class="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink" aria-label="Inicio">
+      <div class="absolute inset-0 z-0">
+        <div class="hero-slide is-active">
+          <img src="https://images.pexels.com/photos/30794231/pexels-photo-30794231.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Motociclista equipado en una deportiva azul" class="hero-img" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/2519374/pexels-photo-2519374.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Conduciendo una moto por la carretera" loading="lazy" class="hero-img" decoding="async" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Moto custom al atardecer" loading="lazy" class="hero-img" decoding="async" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/1413412/pexels-photo-1413412.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Café racer con el faro encendido" loading="lazy" class="hero-img" decoding="async" />
+        </div>
+        <!-- overlay legibilidad -->
+        <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/45 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>
+      </div>
+
+      <div class="relative z-20 h-full max-w-shell mx-auto px-5 sm:px-8 flex flex-col justify-end pb-20 sm:pb-24">
+        <div class="max-w-2xl">
+          <div class="anim d1 flex items-center gap-3.5 mb-6">
+            <span class="block w-10 h-[3px] bg-blue" aria-hidden="true"></span>
+            <span class="eyebrow text-white/90">Tu tienda motera · Talca, Maule</span>
+          </div>
+          <h1 class="anim d2 display head-up font-extrabold text-white leading-[0.96] text-[clamp(2.6rem,7vw,5.5rem)]">
+            Equípate.<br>Rueda. <span class="text-blue-bright">Confía.</span>
+          </h1>
+          <p class="anim d3 mt-7 text-lg sm:text-xl font-light text-white/85 max-w-[50ch] leading-relaxed">
+            Vestimenta, repuestos y motos de las mejores marcas. Más el taller que cuida tu moto con la misma honestidad.
+          </p>
+          <div class="anim d4 mt-9 flex flex-col sm:flex-row gap-3.5">
+            <a href="#categorias" class="btn btn-primary btn-label">Ver la tienda</a>
+            <a href="https://wa.me/56976967438?text=Hola%20MotoRock%2C%20quiero%20consultar."
+               target="_blank" rel="noopener" class="btn btn-light btn-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.515 5.26l-.999 3.648 3.973-1.607zm5.586-5.184c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- dots -->
+      <div class="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-8 bottom-8 z-30 flex items-center gap-2.5">
+        <button type="button" class="hero-dot is-active" aria-label="Foto 1"></button>
+        <button type="button" class="hero-dot" aria-label="Foto 2"></button>
+        <button type="button" class="hero-dot" aria-label="Foto 3"></button>
+        <button type="button" class="hero-dot" aria-label="Foto 4"></button>
+      </div>
+    </section>
+
+    <!-- ───────────────── GRID DE ÍCONOS / CATEGORÍAS ───────────────── -->
+    <section id="categorias" class="bg-white scroll-mt-20">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <span class="reveal eyebrow text-blue block mb-4">Todo en un solo lugar</span>
+          <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.05] text-[clamp(1.9rem,4.4vw,3rem)]">
+            Lo que tu moto necesita
+          </h2>
+          <p class="reveal d2 mt-5 text-lg text-slate font-light">Cuatro líneas, un mismo estándar de confianza. Equípate, repón, rueda y mantén — sin vueltas.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+
+          <!-- Vestimenta -->
+          <div class="feature reveal text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M2 18a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v0a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/><path d="M12 7v8"/></svg>
+            </div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Vestimenta</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Cascos, chaquetas, guantes y pantalones de marcas que protegen de verdad.</p>
+            <a href="https://wa.me/56976967438?text=Hola%2C%20quiero%20ver%20vestimenta%20y%20equipamiento." target="_blank" rel="noopener" class="arrow-link mt-5">
+              Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <!-- Repuestos -->
+          <div class="feature reveal d1 text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-3-3-6.5-7-11-4 4.5-7 8-7 11a7 7 0 0 0 7 7Z"/></svg>
+            </div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Repuestos &amp; Aceites</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Aceites, lubricantes, filtros y repuestos. Repsol, Motul, Liqui-Moly.</p>
+            <a href="https://wa.me/56976967438?text=Hola%2C%20quiero%20consultar%20por%20repuestos%20o%20aceites." target="_blank" rel="noopener" class="arrow-link mt-5">
+              Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <!-- Taller -->
+          <div class="feature reveal d2 text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+            </div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Taller mecánico</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Mecánica, afinación, frenos y suspensión. Diagnóstico claro, presupuesto antes.</p>
+            <a href="#servicios" class="arrow-link mt-5">
+              Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <!-- Motos -->
+          <div class="feature reveal d3 text-center sm:text-left flex flex-col items-center sm:items-start">
+            <div class="icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M8.5 16.5h6l3.2-5.5M5.5 16.5l3-5.5h5.5"/><path d="M14 11l-1.5-3H10"/><path d="M16 8h3l1 2"/></svg>
+            </div>
+            <h3 class="mt-6 display head-up font-semibold text-ink text-lg">Motos</h3>
+            <p class="mt-3 text-slate font-light leading-relaxed">Calle, trail, deportivas y de trabajo. Nuevas y usadas disponibles.</p>
+            <a href="https://wa.me/56976967438?text=Hola%2C%20quiero%20consultar%20por%20motos%20en%20venta." target="_blank" rel="noopener" class="arrow-link mt-5">
+              Ver más <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── SHOWCASE DE PRODUCTO ───────────────── -->
+    <section id="showcase" class="bg-mist scroll-mt-20">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- info izquierda ~40% -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <span class="reveal eyebrow text-blue block mb-5">Producto destacado</span>
+            <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.04] text-[clamp(1.9rem,4vw,2.8rem)]">
+              Casco LS2 FF811<br>Vector II
+            </h2>
+            <p class="reveal d1 mt-5 text-lg text-slate font-light leading-relaxed max-w-md">
+              Fibra HPFC, doble visera con antiempañante y certificación ECE. Liviano, silencioso y con la ventilación que el calor del Maule pide.
+            </p>
+
+            <!-- precio: dato clave grande -->
+            <div class="reveal d2 mt-8 flex items-end gap-3">
+              <span class="display font-extrabold text-ink tnum text-[clamp(2.4rem,5vw,3.4rem)] leading-none">$199.990</span>
+              <span class="text-mute font-light line-through tnum mb-1.5">$249.990</span>
+            </div>
+
+            <!-- variantes -->
+            <div class="reveal d2 mt-8">
+              <span class="eyebrow text-slate block mb-3">Color</span>
+              <div class="flex items-center gap-3.5" id="swatches">
+                <span class="swatch is-active" style="background:#1a1a1a" data-name="Negro mate" aria-label="Negro mate"></span>
+                <span class="swatch" style="background:#0066b1" data-name="Azul" aria-label="Azul"></span>
+                <span class="swatch" style="background:#e9e9e9" data-name="Blanco" aria-label="Blanco"></span>
+                <span class="swatch" style="background:#7c8088" data-name="Titanio" aria-label="Titanio"></span>
+              </div>
+              <p class="mt-3 text-sm text-slate">Seleccionado: <span id="swatchName" class="text-ink font-medium">Negro mate</span></p>
+            </div>
+
+            <div class="reveal d3 mt-9 flex flex-col sm:flex-row gap-3.5">
+              <a href="https://wa.me/56976967438?text=Hola%20MotoRock%2C%20quiero%20el%20casco%20LS2%20FF811%20Vector%20II." target="_blank" rel="noopener" class="btn btn-primary btn-label">Consultar stock</a>
+              <a href="#categorias" class="btn btn-outline btn-label">Ver más productos</a>
+            </div>
+          </div>
+
+          <!-- imagen derecha ~60% -->
+          <div class="lg:col-span-7 order-1 lg:order-2">
+            <div class="reveal relative bg-white aspect-[4/3] overflow-hidden flex items-center justify-center">
+              <img src="https://images.pexels.com/photos/163210/motorcycles-race-helmets-pilots-163210.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                   alt="Casco LS2 FF811 Vector II" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover" />
+              <span class="absolute top-5 left-5 bg-blue text-white btn-label px-3 py-1.5">-20%</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── PROMOCIONES (2 cards) ───────────────── -->
+    <section class="bg-white">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- promo A -->
+          <a href="https://wa.me/56976967438?text=Hola%2C%20quiero%20equiparme%20con%20seguridad." target="_blank" rel="noopener"
+             class="promo reveal group relative block aspect-[5/4] sm:aspect-[16/11] overflow-hidden bg-ink">
+            <img src="https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rider equipado al atardecer" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="promo-ov absolute inset-0" style="background:linear-gradient(to top, rgba(10,12,16,.82) 0%, rgba(10,12,16,.25) 55%, rgba(10,12,16,.05) 100%)"></div>
+            <div class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-end">
+              <span class="eyebrow text-blue-bright mb-3">Equipamiento</span>
+              <h3 class="display head-up font-bold text-white text-2xl sm:text-3xl leading-tight max-w-[14ch]">Equípate con seguridad</h3>
+              <p class="mt-3 text-white/80 font-light max-w-sm">Cascos, chaquetas y guantes de Shark, Bell, HJC y LS2. Protección que se siente.</p>
+              <span class="btn btn-light btn-label mt-6 self-start pointer-events-none">Ver equipamiento</span>
+            </div>
+          </a>
+
+          <!-- promo B -->
+          <a href="https://wa.me/56976967438?text=Hola%2C%20quiero%20agendar%20una%20revisi%C3%B3n%20en%20el%20taller." target="_blank" rel="noopener"
+             class="promo reveal d1 group relative block aspect-[5/4] sm:aspect-[16/11] overflow-hidden bg-ink">
+            <img src="https://images.pexels.com/photos/5252118/pexels-photo-5252118.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Taller de motos en mantención" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="promo-ov absolute inset-0" style="background:linear-gradient(to top, rgba(10,12,16,.82) 0%, rgba(10,12,16,.25) 55%, rgba(10,12,16,.05) 100%)"></div>
+            <div class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-end">
+              <span class="eyebrow text-blue-bright mb-3">Taller</span>
+              <h3 class="display head-up font-bold text-white text-2xl sm:text-3xl leading-tight max-w-[14ch]">Tu moto a punto</h3>
+              <p class="mt-3 text-white/80 font-light max-w-sm">Diagnóstico claro y presupuesto aprobado antes de tocar nada. Agenda tu revisión.</p>
+              <span class="btn btn-light btn-label mt-6 self-start pointer-events-none">Agendar revisión</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── CIFRAS ───────────────── -->
+    <section class="bg-cloud border-y border-line">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8 text-center">
+          <div class="reveal">
+            <div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">+10</div>
+            <p class="mt-3 eyebrow text-slate">Años fierreros</p>
+          </div>
+          <div class="reveal d1">
+            <div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">3.500+</div>
+            <p class="mt-3 eyebrow text-slate">Motos atendidas</p>
+          </div>
+          <div class="reveal d2">
+            <div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">14</div>
+            <p class="mt-3 eyebrow text-slate">Marcas top</p>
+          </div>
+          <div class="reveal d3">
+            <div class="display font-extrabold text-blue tnum text-[clamp(2.4rem,5vw,3.6rem)] leading-none">100%</div>
+            <p class="mt-3 eyebrow text-slate">Presupuesto antes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── SERVICIOS (tile cards) ───────────────── -->
+    <section id="servicios" class="bg-white scroll-mt-20">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
+          <div>
+            <span class="reveal eyebrow text-blue block mb-4">El taller</span>
+            <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.04] text-[clamp(1.9rem,4.4vw,3rem)] max-w-[18ch]">
+              El taller que tu moto merece
+            </h2>
+          </div>
+          <p class="reveal d1 text-slate font-light text-lg max-w-sm sm:text-right">Trabajo prolijo y honesto. Lo que tu moto necesita, explicado y presupuestado antes.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- tile 01 -->
+          <article class="tile reveal group">
+            <div class="tile-img aspect-[4/3] bg-mist">
+              <img src="https://images.pexels.com/photos/3822836/pexels-photo-3822836.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mecánico trabajando en el motor de una moto" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-6">
+              <h3 class="display head-up font-semibold text-ink text-xl">Mecánica General</h3>
+              <p class="mt-3 text-slate font-light leading-relaxed">Mantención, motor, transmisión y puesta a punto. Para que tu moto no te deje botado.</p>
+              <a href="https://wa.me/56976967438?text=Hola%2C%20necesito%20mec%C3%A1nica%20general." target="_blank" rel="noopener" class="arrow-link mt-5">
+                Consultar <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- tile 02 -->
+          <article class="tile reveal d1 group">
+            <div class="tile-img aspect-[4/3] bg-mist">
+              <img src="https://images.pexels.com/photos/3855226/pexels-photo-3855226.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mecánico afinando una moto con herramientas de precisión" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-6">
+              <h3 class="display head-up font-semibold text-ink text-xl">Afinación</h3>
+              <p class="mt-3 text-slate font-light leading-relaxed">Carburación, inyección, bujías y sincronización. Más respuesta y menos consumo.</p>
+              <a href="https://wa.me/56976967438?text=Hola%2C%20quiero%20afinar%20mi%20moto." target="_blank" rel="noopener" class="arrow-link mt-5">
+                Consultar <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- tile 03 -->
+          <article class="tile reveal d2 group sm:col-span-2 lg:col-span-1">
+            <div class="tile-img aspect-[4/3] bg-mist">
+              <img src="https://images.pexels.com/photos/3806255/pexels-photo-3806255.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Llave de torque en la rueda trasera de una moto" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-6">
+              <h3 class="display head-up font-semibold text-ink text-xl">Frenos y Suspensión</h3>
+              <p class="mt-3 text-slate font-light leading-relaxed">Pastillas, discos, líquido, horquillas y amortiguadores. Frenada segura, andar firme.</p>
+              <a href="https://wa.me/56976967438?text=Hola%2C%20necesito%20revisar%20frenos%20y%20suspensi%C3%B3n." target="_blank" rel="noopener" class="arrow-link mt-5">
+                Consultar <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── MARCAS ───────────────── -->
+    <section id="marcas" class="bg-mist scroll-mt-20">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-24">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="reveal eyebrow text-blue block mb-4">Marcas</span>
+          <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.05] text-[clamp(1.7rem,3.8vw,2.6rem)]">Productos que conoces, respaldo que importa</h2>
+          <p class="reveal d2 mt-4 text-slate font-light text-lg">Distribuimos marcas con reputación ganada sobre el asfalto.</p>
+        </div>
+        <div class="reveal d2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-line border border-line">
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Shark</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Bell</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">HJC</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">LS2</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Shaft</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Komine</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">KMZ</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Fasthouse</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Repsol</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Motul</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Liqui-Moly</span>
+          <span class="bg-mist hover:bg-white text-carbon hover:text-blue display head-up font-semibold text-center py-7 transition-colors">Motocentric</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── CONTACTO ───────────────── -->
+    <section id="contacto" class="bg-white scroll-mt-20">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <!-- cierre / CTA centrado -->
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="reveal flex items-center justify-center gap-3.5 mb-6">
+            <span class="block w-10 h-[3px] bg-blue" aria-hidden="true"></span>
+            <span class="eyebrow text-blue">Hablemos</span>
+            <span class="block w-10 h-[3px] bg-blue" aria-hidden="true"></span>
+          </div>
+          <h2 class="reveal d1 display head-up font-bold text-ink leading-[1.02] text-[clamp(2.1rem,5vw,3.6rem)] max-w-[18ch] mx-auto">
+            Deja tu moto en manos que saben
+          </h2>
+          <p class="reveal d1 mt-5 text-lg text-slate font-light max-w-xl mx-auto">
+            Cuéntanos qué buscas o qué le pasa a tu moto y te decimos cómo lo resolvemos. Sin compromiso.
+          </p>
+          <div class="reveal d2 mt-9 flex flex-col sm:flex-row gap-3.5 justify-center">
+            <a href="https://wa.me/56976967438?text=Hola%20MotoRock%2C%20quiero%20consultar." target="_blank" rel="noopener" class="btn btn-primary btn-label">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.515 5.26l-.999 3.648 3.973-1.607zm5.586-5.184c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              Escríbenos por WhatsApp
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Avenida+2+Sur+771+Talca" target="_blank" rel="noopener" class="btn btn-outline btn-label">Cómo llegar</a>
+          </div>
+        </div>
+
+        <!-- franja de info prioritaria -->
+        <div class="reveal d2 mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-12 gap-y-10 gap-x-8 border-t border-line pt-12 sm:pt-14">
+          <div class="md:col-span-5">
+            <span class="eyebrow text-mute">WhatsApp</span>
+            <a href="https://wa.me/56976967438" target="_blank" rel="noopener" class="mt-3 block display font-bold text-ink tracking-tight text-3xl sm:text-4xl tnum hover:text-blue">+56 9 7696 7438</a>
+            <p class="mt-2.5 text-slate font-light">Respondemos rápido. Cuéntanos qué le pasa a tu moto.</p>
+          </div>
+          <div class="md:col-span-4">
+            <span class="eyebrow text-mute">Dirección</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Avenida+2+Sur+771+Talca" target="_blank" rel="noopener" class="mt-3 block display font-bold text-ink tracking-tight text-3xl sm:text-4xl leading-tight hover:text-blue">Avenida 2 Sur 771</a>
+            <p class="mt-2.5 text-slate font-light">Talca, Región del Maule</p>
+          </div>
+          <div class="md:col-span-3">
+            <span class="eyebrow text-mute">Horario</span>
+            <dl class="mt-3 space-y-2.5 font-light">
+              <div class="flex justify-between gap-4 border-b border-line pb-2.5"><dt class="text-slate">Lun – Vie</dt><dd class="text-ink tnum">09:00 – 18:30</dd></div>
+              <div class="flex justify-between gap-4 border-b border-line pb-2.5"><dt class="text-slate">Sábado</dt><dd class="text-ink tnum">09:00 – 13:00</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-slate">Domingo</dt><dd class="text-mute">Cerrado</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────── FOOTER ───────────────── -->
+  <footer class="bg-footer text-white/70">
+    <!-- newsletter banner -->
+    <div class="bg-footer-2 border-b border-white/10">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h3 class="display head-up font-semibold text-white text-xl">Súbete a la novedad</h3>
+          <p class="mt-1.5 font-light text-white/60">Ofertas, eventos y lo nuevo en la tienda. Sin spam, palabra de fierrero.</p>
+        </div>
+        <form id="newsForm" class="flex w-full md:w-auto max-w-md">
+          <input type="email" required placeholder="Tu correo" class="flex-1 md:w-72 bg-white/5 border border-white/15 text-white placeholder:text-white/40 px-4 h-12 outline-none focus:border-blue rounded-none" />
+          <button type="submit" class="btn btn-primary btn-label h-12 px-6 shrink-0">Suscribirme</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- columnas -->
+    <div class="max-w-shell mx-auto px-5 sm:px-8 py-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-y-10 gap-x-8">
+        <div class="col-span-2 lg:col-span-2">
+          <a href="#top" class="flex items-center gap-2.5 mb-4">
+            <span class="block w-[6px] h-7 bg-blue" aria-hidden="true"></span>
+            <span class="display font-extrabold text-lg text-white tracking-tight">MOTOROCK</span>
+          </a>
+          <p class="font-light text-white/55 max-w-xs leading-relaxed">Tu tienda motera en Talca. Vestimenta, repuestos, motos y taller — la vuelta completa para el rider del Maule.</p>
+          <div class="flex items-center gap-3 mt-6">
+            <a href="#" aria-label="Instagram" class="w-10 h-10 flex items-center justify-center border border-white/15 text-white/70 hover:text-white hover:border-white/40 transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 0 0-.88-1.35 3.6 3.6 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.17-.4-1.24-.06-1.59-.07-4.74-.07zm0 2.76a5.46 5.46 0 1 1 0 10.92 5.46 5.46 0 0 1 0-10.92zm0 9a3.54 3.54 0 1 0 0-7.08 3.54 3.54 0 0 0 0 7.08zm6.95-9.22a1.27 1.27 0 1 1-2.55 0 1.27 1.27 0 0 1 2.55 0z"/></svg>
+            </a>
+            <a href="https://wa.me/56976967438" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 flex items-center justify-center border border-white/15 text-white/70 hover:text-white hover:border-white/40 transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.515 5.26l-.999 3.648 3.973-1.607zm5.586-5.184c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow text-white/50">Tienda</span>
+          <ul class="mt-4 space-y-2.5 font-light">
+            <li><a href="#categorias" class="hover:text-white">Vestimenta</a></li>
+            <li><a href="#categorias" class="hover:text-white">Repuestos &amp; Aceites</a></li>
+            <li><a href="#categorias" class="hover:text-white">Motos</a></li>
+            <li><a href="#showcase" class="hover:text-white">Destacados</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="eyebrow text-white/50">Taller</span>
+          <ul class="mt-4 space-y-2.5 font-light">
+            <li><a href="#servicios" class="hover:text-white">Mecánica General</a></li>
+            <li><a href="#servicios" class="hover:text-white">Afinación</a></li>
+            <li><a href="#servicios" class="hover:text-white">Frenos y Suspensión</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="eyebrow text-white/50">Contacto</span>
+          <ul class="mt-4 space-y-2.5 font-light">
+            <li><a href="https://wa.me/56976967438" target="_blank" rel="noopener" class="hover:text-white tnum">+56 9 7696 7438</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Avenida+2+Sur+771+Talca" target="_blank" rel="noopener" class="hover:text-white">Avenida 2 Sur 771</a></li>
+            <li class="text-white/50">Talca, Maule</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-shell mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <p class="text-sm text-white/45 font-light">© 2026 MotoRock · Tienda y taller de motos · Talca, Chile</p>
+        <p class="text-sm text-white/45 font-light">Hecho con actitud motera 🏍️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB WhatsApp -->
+  <a href="https://wa.me/56976967438?text=Hola%20MotoRock%2C%20quiero%20consultar."
+     target="_blank" rel="noopener" id="waFab" class="wa-fab" aria-label="Escríbenos por WhatsApp">
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.515 5.26l-.999 3.648 3.973-1.607zm5.586-5.184c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  </a>
+
+  <script>
+    var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Scroll reveal ──
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el){ el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // ── Hero carrusel ──
+    (function () {
+      var slides = document.querySelectorAll('.hero-slide');
+      var dots = document.querySelectorAll('.hero-dot');
+      if (slides.length < 2) return;
+      var i = 0, timer = null, INTERVAL = 5500;
+      function go(n) {
+        slides[i].classList.remove('is-active'); if (dots[i]) dots[i].classList.remove('is-active');
+        i = (n + slides.length) % slides.length;
+        slides[i].classList.add('is-active'); if (dots[i]) dots[i].classList.add('is-active');
+      }
+      function start(){ if (REDUCE) return; stop(); timer = setInterval(function(){ go(i+1); }, INTERVAL); }
+      function stop(){ if (timer){ clearInterval(timer); timer=null; } }
+      dots.forEach(function (d, idx){ d.addEventListener('click', function(){ go(idx); start(); }); });
+      var hero = document.querySelector('section[aria-label="Inicio"]');
+      if (hero){ hero.addEventListener('mouseenter', stop); hero.addEventListener('mouseleave', start); }
+      start();
+    })();
+
+    // ── Header sombra al hacer scroll ──
+    (function () {
+      var hdr = document.getElementById('hdr');
+      function onScroll(){ if (window.scrollY > 8) hdr.classList.add('shadow-[0_1px_20px_rgba(0,0,0,0.08)]'); else hdr.classList.remove('shadow-[0_1px_20px_rgba(0,0,0,0.08)]'); }
+      window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+    })();
+
+    // ── FAB aparece tras el hero ──
+    (function () {
+      var fab = document.getElementById('waFab'); if (!fab) return;
+      function onScroll(){ if (window.scrollY > window.innerHeight * 0.8) fab.classList.add('is-visible'); else fab.classList.remove('is-visible'); }
+      window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+    })();
+
+    // ── Buscador expandible ──
+    (function () {
+      var btn = document.getElementById('searchBtn'), row = document.getElementById('searchRow');
+      if (!btn || !row) return;
+      btn.addEventListener('click', function () {
+        row.classList.toggle('open');
+        if (row.classList.contains('open')) { var inp = row.querySelector('input'); if (inp) setTimeout(function(){ inp.focus(); }, 120); }
+      });
+    })();
+
+    // ── Menú móvil ──
+    (function () {
+      var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), close = document.getElementById('menuClose');
+      if (!btn || !menu) return;
+      function open(){ menu.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+      function shut(){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+      btn.addEventListener('click', open);
+      if (close) close.addEventListener('click', shut);
+      menu.querySelectorAll('.mob-link').forEach(function (a){ a.addEventListener('click', shut); });
+    })();
+
+    // ── Swatches de variante ──
+    (function () {
+      var wrap = document.getElementById('swatches'), name = document.getElementById('swatchName');
+      if (!wrap) return;
+      wrap.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () {
+          wrap.querySelectorAll('.swatch').forEach(function(x){ x.classList.remove('is-active'); });
+          s.classList.add('is-active');
+          if (name) name.textContent = s.getAttribute('data-name') || '';
+        });
+      });
+    })();
+
+    // ── Newsletter ──
+    (function () {
+      var form = document.getElementById('newsForm'); if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.innerHTML = '<p class="font-light text-white/90 py-3">¡Listo! Te avisaremos de lo nuevo. 🤘</p>';
+      });
+    })();
+  </script>
+</body>
+</html>

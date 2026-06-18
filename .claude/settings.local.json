@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Start-Sleep -Seconds 3)",
+      "Bash(Get-Content \"C:\\\\Users\\\\si\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-si-Desktop-Jugando-con-claudia-MotoRock-web-entera\\\\33e37602-ec6a-4b57-b78b-001242932cdf\\\\tasks\\\\b01mgaxa5.output\")",
+      "Bash(curl *)",
+      "PowerShell(Start-Process \"http://localhost:3000\")",
+      "Bash(npm run *)",
+      "Bash(npx tailwindcss *)",
+      "Skill(run)",
+      "Bash(npm --version)"
+    ]
+  }
+}
